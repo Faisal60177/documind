@@ -7,4 +7,4 @@ import java.util.List;
  * first appearance. {@code citedContextNumbers} lists the original context numbers in that order,
  * so the Nth entry is the source shown as [N].
  */
-record ParsedAnswer(boolean found, String text, List<Integer> citedContextNumbers) {}
+public record ParsedAnswer(boolean found, String text, List<Integer> citedContextNumbers) {}

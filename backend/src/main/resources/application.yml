@@ -48,13 +48,24 @@ app:
     chunk-overlap-tokens: 100
   rag:
     top-k: 6
-    generation-model: ${GEMINI_GENERATION_MODEL:gemini-3.5-flash}
+    fallback-top-k: 3
+    snippet-length: 400
+  llm:
+    gemini-model: ${GEMINI_GENERATION_MODEL:gemini-3.5-flash}
     thinking-level: ${GEMINI_THINKING_LEVEL:low}
     max-output-tokens: 4096
-    snippet-length: 400
-    generation-timeout: 60s
-    generation-max-retries: 2
-    generation-backoff: 3s
+    request-timeout: 60s
+  groq:
+    api-key: ${GROQ_API_KEY:}
+    base-url: https://api.groq.com/openai/v1
+    model: ${GROQ_MODEL:openai/gpt-oss-120b}
+    reasoning-effort: ${GROQ_REASONING_EFFORT:low}
+    max-tokens: 2048
+  chat:
+    history-messages: 6
+    title-length: 60
+    follow-up-max-length: 80
+    stream-timeout: 5m
   gemini:
     api-key: ${GEMINI_API_KEY:}
     base-url: https://generativelanguage.googleapis.com/v1beta

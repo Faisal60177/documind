@@ -9,13 +9,13 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /** Turns the model's text into a found/not-found result with clean, sequential citations. */
-final class AnswerParser {
+public final class AnswerParser {
 
     private static final Pattern CITATION = Pattern.compile("\\[(\\d{1,3}(?:\\s*,\\s*\\d{1,3})*)\\]");
 
     private AnswerParser() {}
 
-    static ParsedAnswer parse(String raw, int contextSize) {
+    public static ParsedAnswer parse(String raw, int contextSize) {
         String text = raw == null ? "" : raw.strip();
 
         if (text.startsWith(PromptBuilder.NOT_FOUND_MARKER)) {

@@ -3,11 +3,11 @@ package com.documind.rag;
 import java.util.List;
 
 /** Builds the grounded prompt: strict rules plus numbered context passages. */
-final class PromptBuilder {
+public final class PromptBuilder {
 
-    static final String NOT_FOUND_MARKER = "[[NOT_FOUND]]";
+    public static final String NOT_FOUND_MARKER = "[[NOT_FOUND]]";
 
-    static final String SYSTEM_INSTRUCTION = """
+    public static final String SYSTEM_INSTRUCTION = """
             You are DocuMind, an assistant that answers questions strictly from numbered context \
             passages taken from the user's own documents.
 
@@ -30,7 +30,7 @@ final class PromptBuilder {
 
     private PromptBuilder() {}
 
-    static String userPrompt(String question, List<RetrievedChunk> chunks) {
+    public static String userPrompt(String question, List<RetrievedChunk> chunks) {
         StringBuilder prompt = new StringBuilder("Context passages:\n\n");
         for (int i = 0; i < chunks.size(); i++) {
             RetrievedChunk chunk = chunks.get(i);
