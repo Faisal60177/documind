@@ -7,7 +7,14 @@ import {
   sessionCookieOptions,
 } from "@/lib/auth/config";
 
-function redirectToLogin(request: NextRequest) {
+/** Pages are redirected to the login page. API requests get a 401 the client can handle. */
+function deny(request: NextRequest) {
+  if (request.nextUrl.pathname.startsWith("/api/")) {
+    return NextResponse.json(
+      { detail: "Please sign in again." },
+      { status: 401 },
+    );
+  }
   const url = request.nextUrl.clone();
   url.pathname = "/login";
   url.search = "";
@@ -21,12 +28,12 @@ export async function proxy(request: NextRequest) {
   // Signed in: the backend verifies the token on every API call.
   if (accessToken) return NextResponse.next();
 
-  if (!refreshToken) return redirectToLogin(request);
+  if (!refreshToken) return deny(request);
 
   // The access cookie expired: use the refresh token to start a new session.
   const result = await refreshSession(refreshToken);
   if (!result.ok) {
-    const response = redirectToLogin(request);
+    const response = deny(request);
     response.cookies.delete(ACCESS_COOKIE);
     response.cookies.delete(REFRESH_COOKIE);
     return response;
@@ -34,7 +41,7 @@ export async function proxy(request: NextRequest) {
 
   const tokens = result.data;
 
-  // Make the new tokens visible to the page rendered for this same request.
+  // Make the new tokens visible to the page or handler serving this same request.
   request.cookies.set(ACCESS_COOKIE, tokens.accessToken);
   request.cookies.set(REFRESH_COOKIE, tokens.refreshToken);
   const response = NextResponse.next({ request });
@@ -54,5 +61,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/dashboard/:path*"],
+  matcher: ["/dashboard/:path*", "/api/chat/:path*"],
 };
