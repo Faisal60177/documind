@@ -19,14 +19,20 @@ async function DashboardContent() {
         <p className="text-muted-foreground">Signed in as {user.email}</p>
       </div>
       <div className="flex flex-wrap gap-3">
-        <Link href="/dashboard/ask" className={buttonVariants()}>
-          Ask
+        <Link href="/dashboard/chat" className={buttonVariants()}>
+          Chat
         </Link>
         <Link
           href="/dashboard/documents"
           className={buttonVariants({ variant: "outline" })}
         >
           Documents
+        </Link>
+        <Link
+          href="/dashboard/ask"
+          className={buttonVariants({ variant: "outline" })}
+        >
+          Quick ask
         </Link>
         <form action={logoutAction}>
           <Button type="submit" variant="outline">
